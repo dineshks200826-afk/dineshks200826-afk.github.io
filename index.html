@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #121319;
+  --bg-raised: #1A1C25;
+  --bg-inset: #0D0E13;
+  --line: #2B2E3B;
+  --text: #ECEDF3;
+  --text-dim: #9294A8;
+  --text-faint: #5D5F72;
+  --amber: #F2A65A;
+  --teal: #52D6C4;
+  --red-tag: #E8607A;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Manrope', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--amber); color: #12131A; }
+
+a { color: inherit; text-decoration: none; }
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(18,19,25,0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.brand {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+.navlinks { display: flex; gap: 28px; font-family: var(--mono); font-size: 13px; color: var(--text-dim); }
+.navlinks a:hover { color: var(--amber); }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 90px 0 70px;
+  border-bottom: 1px solid var(--line);
+}
+.version-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--teal);
+  background: rgba(82,214,196,0.08);
+  border: 1px solid rgba(82,214,196,0.25);
+  padding: 5px 12px;
+  border-radius: 100px;
+  margin-bottom: 28px;
+}
+.version-tag .blink {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--teal);
+  animation: blink 1.4s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+h1 {
+  font-family: var(--mono);
+  font-weight: 800;
+  font-size: clamp(38px, 6vw, 62px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+h1 .accent { color: var(--amber); }
+
+.hero-sub {
+  margin-top: 20px;
+  max-width: 560px;
+  font-size: 17px;
+  color: var(--text-dim);
+}
+.hero-sub .cursor-name { color: var(--text); font-weight: 600; }
+
+.hero-meta {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.pill {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: var(--bg-raised);
+}
+.pill b { color: var(--text); font-weight: 600; }
+
+.hero-links { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
+.btn {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: transform .15s ease, border-color .15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary { background: var(--amber); color: #1A1204; }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { border-color: var(--line); color: var(--text); }
+.btn-ghost:hover { border-color: var(--text-dim); transform: translateY(-2px); }
+
+/* ---------- Section shell ---------- */
+section.block { padding: 64px 0; border-bottom: 1px solid var(--line); }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 34px;
+}
+.section-head .idx { font-family: var(--mono); color: var(--text-faint); font-size: 13px; }
+.section-head h2 {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.section-head .rule { flex: 1; height: 1px; background: var(--line); }
+
+/* ---------- Changelog (About/Skills) ---------- */
+.log-entry {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.log-entry:first-child { border-top: none; }
+.log-status {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+}
+.status-shipped { background: rgba(82,214,196,0.12); color: var(--teal); border: 1px solid rgba(82,214,196,0.3); }
+.status-progress { background: rgba(242,166,90,0.12); color: var(--amber); border: 1px solid rgba(242,166,90,0.3); }
+.status-planned { background: rgba(255,255,255,0.05); color: var(--text-faint); border: 1px solid var(--line); }
+
+.log-body h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.log-body p { color: var(--text-dim); font-size: 14.5px; }
+.log-body .tags { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+.tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+  background: var(--bg-inset);
+  border: 1px solid var(--line);
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+
+/* ---------- Projects ---------- */
+.project-card {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 18px;
+  position: relative;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.project-card:hover { border-color: var(--amber); transform: translateY(-3px); }
+.project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.project-top h3 { font-size: 18px; font-weight: 700; }
+.project-top .stack { font-family: var(--mono); font-size: 12px; color: var(--text-faint); margin-top: 4px; }
+.project-card p.desc { margin-top: 12px; color: var(--text-dim); font-size: 14.5px; }
+.project-links { margin-top: 16px; display: flex; gap: 16px; font-family: var(--mono); font-size: 12.5px; }
+.project-links a { color: var(--teal); border-bottom: 1px dotted transparent; }
+.project-links a:hover { border-bottom-color: var(--teal); }
+.placeholder-flag {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--text-faint);
+  background: var(--bg-inset);
+  border: 1px dashed var(--line);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* ---------- Roadmap (Education / Goals) ---------- */
+.roadmap { position: relative; padding-left: 26px; }
+.roadmap::before {
+  content: '';
+  position: absolute;
+  left: 5px; top: 6px; bottom: 6px;
+  width: 2px;
+  background: var(--line);
+}
+.road-item { position: relative; padding-bottom: 28px; }
+.road-item:last-child { padding-bottom: 0; }
+.road-item::before {
+  content: '';
+  position: absolute;
+  left: -26px; top: 4px;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--amber);
+}
+.road-item.done::before { background: var(--teal); border-color: var(--teal); }
+.road-item .when { font-family: var(--mono); font-size: 12px; color: var(--text-faint); }
+.road-item h4 { font-size: 15.5px; font-weight: 700; margin: 3px 0 4px; }
+.road-item p { color: var(--text-dim); font-size: 14px; }
+
+/* ---------- Contact / Footer ---------- */
+.contact-block { padding: 70px 0 40px; text-align: center; border-bottom: none; }
+.contact-block h2 {
+  font-family: var(--mono);
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 800;
+}
+.contact-block p { color: var(--text-dim); margin-top: 14px; }
+.contact-links { margin-top: 30px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+footer {
+  padding: 24px 0 50px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+@media (max-width: 640px) {
+  .log-entry { grid-template-columns: 1fr; }
+  .navlinks { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>dinesh.in</div>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#roadmap">roadmap</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="version-tag"><span class="blink"></span> v0.2.0 — actively in development</div>
+    <h1>Hi, I'm <span class="accent">DINESH</span><br>building things,<br>one commit at a time.</h1>
+    <p class="hero-sub">
+      <span class="cursor-name">2nd-year CSE student</span> learning data structures, systems, and how to actually ship software — not just study it. This site tracks that build in progress.
+    </p>
+    <div class="hero-meta">
+      <div class="pill"><b>Year:</b> 2nd / CSE</div>
+      <div class="pill"><b>Focus:</b>ARTIFICIAL INTELLIGENCE</div>
+      <div class="pill"><b>Based in:</b>SIVAGANGAI</div>
+    </div>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="projects.html">View projects →</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="section-head"><span class="idx">01</span><h2>about</h2><div class="rule"></div></div>
+    <p style="color:var(--text-dim); max-width:640px; font-size:15px;">
+      Replace this with 3–4 sentences about yourself: what got you into CS, what you're curious about right now,
+      and what kind of problems you enjoy solving. Keep it specific and honest — skip generic lines like
+      "passionate about technology."
+    </p>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <div class="section-head"><span class="idx">02</span><h2>skills — changelog</h2><div class="rule"></div></div>
+
+    <div class="log-entry">
+      <span class="log-status status-shipped">COMPLETED</span>
+      <div class="log-body">
+        <h3>Core programming language</h3>
+        <p>INTRESETED IN C++,C AND PYTHON</p>
+        <div class="tags"><span class="tag">C++ / Java / Python</span></div>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <span class="log-status status-progress">IN PROGRESS</span>
+      <div class="log-body">
+        <h3>Data Structures & Algorithms</h3>
+        <p>e.g., "Working through trees, graphs, and DP — solving daily on LeetCode/Codeforces."</p>
+        <div class="tags"><span class="tag">arrays</span><span class="tag">trees</span><span class="tag">graphs</span></div>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <span class="log-status status-progress">COMPLETED</span>
+      <div class="log-body">
+        <h3>Web development basics</h3>
+        <p>e.g., "Learning to build and deploy small full-stack apps."</p>
+        <div class="tags"><span class="tag">HTML/CSS</span><span class="tag">Git</span></div>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <span class="log-status status-planned">PLANNED</span>
+      <div class="log-body">
+        <h3>ARTIFICAL INTELLIGENCE</h3>
+        <p>e.g., "Databases and system design fundamentals — starting "</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+    <div class="project-card" style="opacity:.55;">
+      <div class="project-top">
+        <div>
+          <h3>Next build — coming soon</h3>
+          <div class="stack">idea in progress</div>
+        </div>
+      </div>
+      <p> upcoming projects will be displayed here</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="roadmap">
+  <div class="wrap">
+    <div class="section-head"><span class="idx">04</span><h2>roadmap</h2><div class="rule"></div></div>
+    <div class="roadmap">
+      <div class="road-item done">
+        <div class="when">Year 1</div>
+        <h4>Foundations</h4>
+        <p>Programming basics, math for CS, first small projects.</p>
+      </div>
+      <div class="road-item done">
+        <div class="when">Year 2 — now</div>
+        <h4>Core CS + DSA depth</h4>
+        <p>Data structures, OOP, DBMS, OS — and consistent problem-solving practice.</p>
+      </div>
+      <div class="road-item">
+        <div class="when">Year 3</div>
+        <h4>Specialization + internship</h4>
+        <p>Pick a focus area, contribute to real projects, land an internship.</p>
+      </div>
+      <div class="road-item">
+        <div class="when">Year 4</div>
+        <h4>Placement / next step</h4>
+        <p>Strong portfolio, resume, and interview-ready fundamentals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-block" id="contact">
+  <div class="wrap">
+    <h2>Let's build something.</h2>
+    <p>Open to internships, collaborations, and hackathon teams — reach out.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:your.email@example.com">dineshks200826@gmail.com</a>
+      <a class="btn btn-ghost" href="#">GitHub/ dineshcodeio</a>
+      <a class="btn btn-ghost" href="#">LinkedIn/Dinesh S</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  built &amp; maintained by dinesh· last updated: <span id="date"></span>
+</footer>
+
+<script>
+  document.getElementById('date').textContent = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+</script>
+
+</body>
+</html>
